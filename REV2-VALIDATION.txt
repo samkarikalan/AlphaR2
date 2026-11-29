@@ -1,0 +1,35 @@
+
+> test
+> node sql-test.cjs && node full-worker.cjs && node independent-publication.cjs && node native-publication.cjs && node rounds-unchanged.cjs && node scorer-lifecycle.cjs && node snapshot-score-authority.cjs && node match-management.cjs && node roster-clubs.cjs && node d1-match-store.cjs && node d1-browser-sync.cjs
+
+PASS knockout approval resolves next fixture; Team assignment; wrong players and stale revisions rejected.
+PASS real Postgres schema, assignment, occupied court, score, approval, idempotency, finished-result conflict, immutable approval, unchanged legacy snapshot, deletion tombstones, restricted access
+PASS full assembled Worker routing, module-session validation, revoked token rejected, compact list avoids legacy snapshot/organizer reads, generic /db access blocked.
+PASS Group/Team/KO published to separate Scoreboard with ZERO server tournaments/sessions while old snapshot upload is stalled; match-only password, final score, approval, private password and immutable result.
+PASS actual Group assignment popup confirms Scoreboard delivery and actual KO Court Center starts/assigns/publishes with all tournament/session server requests stalled.
+PASS actual KO Court Center receives and approves a Scoreboard result using only matches, despite stalled full snapshots.
+PASS Group/Team/KO published to separate Scoreboard with ZERO server tournaments/sessions while old snapshot upload is stalled; match-only password, final score, approval, private password and immutable result.
+PASS actual Scoreboard still discovers, opens and scores an ordinary round via sessions; no tournament table reads and no match-only scoring/publication writes for rounds.
+PASS actual scoring UI reads server score instead of stale same-device 99–99, Save & Close saves locally without waiting, History stays pending until server receipt and then shows sent/awaiting approval.
+PASS tournament snapshot echoes cannot overwrite an independently scored match; conflicting unsent finished work is retained.
+PASS actual match ⋯ menu: Reassign preserves score; Unassign hides from Scoreboard and keeps score; stale publication cannot reactivate; reassignment resumes score; Mark winner enters 13–15 and submits for approval.
+PASS actual Group assignment popup confirms Scoreboard delivery and actual KO Court Center starts/assigns/publishes with all tournament/session server requests stalled.
+PASS actual KO Court Center receives and approves a Scoreboard result using only matches, despite stalled full snapshots.
+PASS manager-only actions, stale revision, invalid winner and approved-result immutability.
+PASS occupied-court collision and best-of-three manual result validation.
+PASS manual result is durably saved before server delivery; Close works while sending and later delivery completes.
+PASS assigned Group, KO and Team cards all expose the shared organizer menu.
+PASS Group/Team/KO published to separate Scoreboard with ZERO server tournaments/sessions while old snapshot upload is stalled; match-only password, final score, approval, private password and immutable result.
+PASS SQL rename, duplicate/wrong-parent guards, protected history, atomic membership cascade and shared identities retained.
+PASS Worker authentication, organizer/admin authorization and main-club protection.
+PASS actual drawer rename/selected label/player metadata, search hides whole row, confirmed removal deletes its roster only and returns to All.
+PASS real Cloudflare D1: encrypted password, protected writes, idempotent finish, approval lock, court release/collision, no Supabase match reads or RPCs.
+PASS atomic rollback, stale publication generation, manual result, revision CAS race and cursor feed.
+PASS guarded migration: private export, encrypted/idempotent import, original IDs/revisions/approved locks retained, no overwrite, writes paused.
+PASS actual browser: Group/Team/KO use Cloudflare D1; published to separate Scoreboard with ZERO server tournaments/sessions while old snapshot upload is stalled; match-only password, final score, approval, private password and immutable result.
+
+Final adapter/Worker checks after active-court query review:
+PASS real Cloudflare D1: encrypted password, protected writes, idempotent finish, approval lock, court release/collision, no Supabase match reads or RPCs.
+PASS atomic rollback, stale publication generation, manual result, revision CAS race and cursor feed.
+PASS guarded migration: private export, encrypted/idempotent import, original IDs/revisions/approved locks retained, no overwrite, writes paused.
+PASS full assembled Worker routing, module-session validation, revoked token rejected, compact list avoids legacy snapshot/organizer reads, generic /db access blocked.

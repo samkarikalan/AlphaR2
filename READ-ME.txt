@@ -1,21 +1,23 @@
-Assigned match actions — consolidated updated files
+REV2 — Cloudflare D1 tournament/Scoreboard match sync
 
-Supabase: ALREADY UPDATED on SCSDB.
-The organizer management function and stale-assignment protection are installed. Function execution is restricted to the Worker service role. No live match results were changed. SQL under deployment/ is reference only for SCSDB.
+STATUS: Prepared and tested; NOT switched live.
+Cloudflare deployment access/D1 binding is not configured in this workspace. No production match data has been copied or removed.
 
-Still required:
-1. Deploy deployment/SCS-Worker-match-actions.js to the existing scs-app Worker, retaining existing secrets/bindings.
-2. Upload the root app files to the current app. This package includes the latest independent tournament-match sync changes.
-3. Update/reopen Tournament and Scoreboard on every device. Do not clear site data or local saved work.
-4. Worker POST /tournament/live capabilities must include matchManagement:true, directPublication:true and protocol:2. An older Worker cannot execute the new menu actions; local pending work remains retained.
+START HERE: deployment/DEPLOY-REV2.md
 
-Every assigned Group, Team and Knockout court card has a ⋯ menu:
-- Reassign: choose a free allocated court. Recorded score is retained.
-- Unassign: release the court and keep the score. An unfinished match leaves Scoreboard until explicitly assigned again.
-- Mark winner: enter completed set scores and select the winning team. Save submits the result for organizer approval; it does not bypass approval. Best-of-three accepts two or three completed sets with a consistent winner.
+1. Create D1 database scs-tournament-matches-rev2, apply deployment/schema.sql, bind it to your existing Worker as MATCH_DB.
+2. Configure the variables and secrets in the guide, stage deployment/SCS-Worker-Rev2.js and pause match writes.
+3. Export current Supabase matches/passwords, import into D1 and verify every record using deployment/migrate.mjs. Supabase must respond for a complete source export. Keep local pending work and source data intact.
+4. Upload app files at the ZIP root to their existing relative paths. Other existing app assets/images remain required. This is an updated-files package, not a complete standalone site.
+5. Only after verification: select SCS_MATCH_STORE=d1, check capabilities storage:d1/revision:Rev2, remove the temporary migration secret, resume writes and reopen both apps on every device.
 
-Only organizers can perform these actions. Approved results remain locked. Changes save locally before sending, display progress/errors, and can be closed while sending. A changed match requires fresh review instead of overwriting newer work. An old queued assignment cannot undo a completed move/unassignment.
+INCLUDED
+D1 schema, atomic match adapter in the full Worker, encrypted private passwords, operation receipts, occupied-court protection, revision checks, approved-result locks, guarded migration and verification, Rev2 app version/cache and feed identity changes. Known invalid/conflicting match jobs stay retained for review rather than continuously retrying. Latest Rev1 card/settings/password/club-management improvements are included.
 
-Tournament Scoreboard discovery/submission still uses match records only. Ordinary rounds retain their existing session/round behavior. Private device history stays private to the device.
+SCOPE
+Tournament match assignments/passwords/scores/organizer actions/approval move to D1. Tournament setup stays local with its existing optional Supabase backup. Login, device authentication, club access, player directory and ordinary rounds still use Supabase. This stage does not eliminate Supabase login/authentication delays. D1 failures never fall back to a second writable Supabase match store.
 
-Validation uses isolated PostgreSQL, real app browser flows and mocked Worker endpoints. No production result is used as a test fixture. Worker/app deployment is not automatic.
+VALIDATION
+All 11 release suites passed, including real Cloudflare D1 in Miniflare and separate Tournament/Scoreboard browser contexts. Ordinary rounds, local-first Save & Close, passwords, court collisions, CAS races, idempotency, migration and approval locks were checked. No production results were used for tests.
+
+Do not clear app/site data or delete the original database. Do not enable D1 with an empty/unverified destination. After D1 accepts new writes, switching back to the stale source requires reconciliation, not just changing a flag.

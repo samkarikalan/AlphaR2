@@ -1,0 +1,13 @@
+// Merge into the EXISTING scs-app Worker configuration. Keep existing bindings/secrets.
+{
+  "d1_databases": [{
+    "binding": "MATCH_DB",
+    "database_name": "scs-tournament-matches-rev2",
+    "database_id": "REPLACE_WITH_CREATED_D1_DATABASE_ID"
+  }],
+  "vars": {
+    "SCS_MATCH_STORE": "supabase",
+    "SCS_MATCH_WRITES_PAUSED": "1",
+    "MATCH_STORE_ID": "scs-d1-rev2-2026-11-29"
+  }
+}

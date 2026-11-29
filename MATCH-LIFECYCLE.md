@@ -42,3 +42,9 @@ Required release tests: independent-publication.cjs, native-publication.cjs and 
 ## Organizer match actions
 
 Assigned Group, Team and Knockout court cards share Reassign, Unassign and Mark winner. Actions are durably saved before transfer and use server revision checks. Reassign and Unassign preserve recorded scores; Unassign hides unfinished matches from Scoreboard until assigned again. An assignment generation prevents old publication retries from undoing these actions. Manual set scores and an explicit matching winner produce a submitted result, which still requires organizer approval. Approved matches remain immutable. These controls do not alter ordinary rounds.
+
+## Rev2: explicit Cloudflare D1 match store
+
+When SCS_MATCH_STORE=d1, the shared /tournament/live API reads and writes matches, encrypted match passwords and operation receipts in the bound MATCH_DB only. It never falls back to Supabase for match data when D1 is unavailable. Existing authentication/club authorization and optional tournament setup backups still use Supabase; ordinary rounds retain their original session path. D1 uses atomic batches, revision CAS, a global monotonic feed clock and an occupied-court unique index. Approved records are locked by database triggers as well as the API.
+
+Cutover must pause match writes, export every source match/password, import with original UUIDs/revisions, verify all records/passwords, and only then activate D1 and resume writes. Keep source data intact. Remove the migration secret afterwards. A rollback after D1 accepts new writes requires reconciliation; never silently switch back to stale source data. Treat occupied courts and invalid-data conflicts as retained review items instead of retrying them continuously.
